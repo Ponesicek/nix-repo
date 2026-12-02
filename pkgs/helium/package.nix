@@ -6,6 +6,8 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  wrapGAppsHook3,
+  gtk4,
   alsa-lib,
   at-spi2-atk,
   at-spi2-core,
@@ -67,6 +69,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
+    wrapGAppsHook3 # GSettings schemas etc. for the GTK file chooser
   ];
 
   buildInputs = [
@@ -122,19 +125,34 @@ stdenv.mkDerivation {
     "libQt6Widgets.so.6"
   ];
 
+  dontWrapGApps = true; # applied to our own wrapper below instead
+
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/opt/helium $out/bin
+    mkdir -p $out/opt/helium
     cp -r . $out/opt/helium
 
+    install -Dm644 helium.desktop $out/share/applications/helium.desktop
+    install -Dm644 product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
+
+    runHook postInstall
+  '';
+
+  # after gappsWrapperArgs exist (they are collected just before fixup)
+  postFixup = ''
     # upstream's helium-wrapper only sets LD_LIBRARY_PATH; do that here plus the
-    # libraries Chromium dlopen()s at runtime (GL, VA-API, audio, screen sharing)
+    # libraries Chromium dlopen()s at runtime (GTK for the system theme / dark mode and
+    # file dialogs, GL, VA-API, audio, screen sharing)
+    mkdir -p $out/bin
     makeWrapper $out/opt/helium/helium $out/bin/helium \
+      "''${gappsWrapperArgs[@]}" \
       --set CHROME_WRAPPER $out/bin/helium \
       --set CHROME_VERSION_EXTRA nix \
       --prefix LD_LIBRARY_PATH : "$out/opt/helium:${
         lib.makeLibraryPath [
+          gtk3
+          gtk4
           libGL
           libva
           libvdpau
@@ -146,11 +164,6 @@ stdenv.mkDerivation {
       }" \
       --add-flags "--ozone-platform-hint=auto" \
       --add-flags ${lib.escapeShellArg commandLineArgs}
-
-    install -Dm644 helium.desktop $out/share/applications/helium.desktop
-    install -Dm644 product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
-
-    runHook postInstall
   '';
 
   passthru.updateScript = ./update.sh;
