@@ -1,0 +1,52 @@
+name: Update packages
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: cachix/install-nix-action@v31
+
+      # Bumps sources.json files (signature-checked) and builds what changed.
+      - name: Update
+        if: github.event_name != 'pull_request'
+        run: ./scripts/update.sh
+
+      - name: Build everything
+        run: nix flake check --print-build-logs
+
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          msg=$(git diff --name-only -- pkgs | cut -d/ -f2 | sort -u | while read -r p; do
+            echo "$p $(jq -r .version "pkgs/$p/sources.json")"; done | paste -sd, - | sed 's/,/, /g')
+          git commit -am "update: $msg"
+          git push
+
+      # GitHub disables scheduled workflows after 60 days without repository
+      # activity. Re-enabling it on every scheduled run keeps it alive.
+      - name: Keep the schedule enabled
+        if: always() && github.event_name == 'schedule'
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
