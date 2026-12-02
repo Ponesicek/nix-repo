@@ -7,6 +7,7 @@ version and hash, builds it, and commits.
 | Package | Upstream | Verified by |
 |---|---|---|
 | `helium` | [Helium](https://helium.computer) ([GitHub](https://github.com/imputnet/helium-linux)) | Detached signature on the official tarball, key pinned in [`pkgs/helium/keys/`](pkgs/helium/keys/) (fingerprint `BE67 7C19 89D3 5EAB 2C5F  26C9 3516 01AD 01D6 378E`, from upstream's README) |
+| `crypt` | [Crypt](https://anoma.ly/crypt/) ([GitHub](https://github.com/anomalyco/crypt)), dev channel | Ed25519 signature on the release metadata (`update.json`), the same check as upstream's installer; key pinned in [`pkgs/crypt/keys/`](pkgs/crypt/keys/), also compiled into the app for its own updater. The metadata names the `.deb`'s SHA-256 |
 
 ## Use it
 

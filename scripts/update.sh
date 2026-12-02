@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-tools=(nixpkgs#curl nixpkgs#jq nixpkgs#gnupg nixpkgs#coreutils)
+tools=(nixpkgs#curl nixpkgs#jq nixpkgs#gnupg nixpkgs#openssl nixpkgs#coreutils)
 status=0
 for script in pkgs/*/update.sh; do
   name=$(basename "$(dirname "$script")")
