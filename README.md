@@ -9,6 +9,7 @@ version and hash, builds it, and commits.
 | `helium` | [Helium](https://helium.computer) ([GitHub](https://github.com/imputnet/helium-linux)) | Detached signature on the official tarball, key pinned in [`pkgs/helium/keys/`](pkgs/helium/keys/) (fingerprint `BE67 7C19 89D3 5EAB 2C5F  26C9 3516 01AD 01D6 378E`, from upstream's README) |
 | `crypt` | [Crypt](https://anoma.ly/crypt/) ([GitHub](https://github.com/anomalyco/crypt)), dev channel | Ed25519 signature on the release metadata (`update.json`), the same check as upstream's installer; key pinned in [`pkgs/crypt/keys/`](pkgs/crypt/keys/), also compiled into the app for its own updater. The metadata names the `.deb`'s SHA-256 |
 | `openmono` | [OpenMono](https://openmono.com) ([GitHub](https://github.com/anomalyco/openmono)), full family + Nerd Fonts build | GitHub's SHA-256 digest for each release asset (no upstream signature) |
+| `opencode-rune` | [OpenCode (Rune)](https://github.com/anomalyco/opencode-rune), the native Rust desktop app, dev channel | Upstream doesn't sign Linux packages, so two sources must agree: the anoma.ly release feed (upstream's download links) and GitHub's SHA-256 digest of the same `.deb` on the mirrored release. Revoked versions are skipped |
 
 ## Use it
 
