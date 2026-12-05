@@ -1,6 +1,6 @@
 {
-  "version": "0.0.0-dev-19",
-  "build": 19,
-  "url": "https://anoma.ly/release/crypt/files/904d4b35b007de3a6dd5d27a2de4be510475eb4648d3ac13a23ab2ba1a3c6235/Crypt-linux-x64.deb",
-  "hash": "sha256-kE1LNbAH3jpt1dJ6LeS+UQR160ZI06wTojqyuho8YjU="
+  "version": "0.0.0-dev-21",
+  "build": 21,
+  "url": "https://anoma.ly/release/crypt/files/1ece9d85180fd5fe99ab8ddecc1d786046b7e27ea8487c7f618dcaa789d1def9/Crypt-linux-x64.deb",
+  "hash": "sha256-Hs6dhRgP1f6Zq43ezB14YEa34n6oSHx/YY3Kp4nR3vk="
 }
